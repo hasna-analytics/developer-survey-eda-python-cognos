@@ -1,12 +1,12 @@
 # Stack Overflow 2024 Developer Survey: Exploratory Data Analysis & BI Dashboard
 
 ## Project Overview
-An end-to-end data analytics case study examining the **2024 Stack Overflow Developer Survey** (**18,845 respondents** across **114 variables**). Using **Python (Pandas, NumPy)** for data wrangling, statistical profiling, and star-schema modeling, and **IBM Cognos Analytics** for interactive visual storytelling, this project uncovers global technology adoption, future developer demand, AI integration trends, compensation benchmarks, and workplace frustrations.
+An end-to-end data analytics case study examining the **2024 Stack Overflow Developer Survey** (**18,845 respondents** across **114 variables**). Using **Python (Pandas, NumPy)** for data wrangling, statistical profiling, and multi-select data normalization, and **IBM Cognos Analytics** for interactive visual storytelling, this project uncovers global technology adoption, future developer demand, AI integration trends, compensation benchmarks, and workplace frustrations.
 
 ---
 
 ## Repository Contents
-* **[`StackOverflow_2024_EDA.ipynb`](StackOverflow_2024_EDA.ipynb)** — Complete Python notebook covering missing-value auditing, context-aware imputation, feature engineering, cross-tabulations, and star-schema CSV export.
+* **[`StackOverflow_2024_EDA.ipynb`](StackOverflow_2024_EDA.ipynb)** — Complete Python notebook covering missing-value auditing, context-aware imputation, feature engineering, cross-tabulations, and normalized CSV exports for BI visualization.
 * **[`Cognos_Developer_Survey_Dashboard.pdf`](Cognos_Developer_Survey_Dashboard.pdf)** — Full 4-page exported PDF of the interactive IBM Cognos Analytics dashboard.
 * **Dashboard Previews:** [`Current Technologies.png`](Current%20Technologies.png), [`Future Technology Trends.png`](Future%20Technology%20Trends.png), [`Demographics.png`](Demographics.png), [`Compensation & Job Satisfaction.png`](Compensation%20%26%20Job%20Satisfaction.png).
 
@@ -21,7 +21,7 @@ An end-to-end data analytics case study examining the **2024 Stack Overflow Deve
    * Standardized experience strings (`YearsCode`, `YearsCodePro`) into numeric values and engineered career tiers (`Junior`, `Mid-Level`, `Senior`, `Lead/Principal`).
    * Capped annual compensation (`ConvertedCompYearly`) between **$1,000 and $500,000 USD**, evaluated pay using **medians**, and enforced a minimum threshold of **$n \ge 30$ respondents** per role/country.
 3. **Multi-Select Normalization for BI Visualization:**
-   * Exploded 10 semicolon-delimited multi-select columns (languages, databases, platforms, and web frameworks across *Used*, and *Desired*, plus *Frustrations* and *Top earning Roles*) into standalone single-item-per-row CSV files, keeping the main respondent dataset (`survey_main_cleaned.csv`) at 1 row per respondent (`18,845` rows).
+   * Exploded 10 semicolon-delimited multi-select columns (languages, databases, platforms, and web frameworks across *Used* and *Desired*, plus *Frustrations* and *Top Earning Roles*) into standalone single-item-per-row CSV files, keeping the main respondent dataset (`survey_main_cleaned.csv`) at 1 row per respondent (`18,845` rows).
    * Connected each IBM Cognos Analytics visual directly to its dedicated normalized table to prevent row multiplication and duplicate counting across demographic, salary, and tech-stack charts.
 
 ---
@@ -51,5 +51,6 @@ An end-to-end data analytics case study examining the **2024 Stack Overflow Deve
 
 ### 4. Compensation & Job Satisfaction
 ![Compensation & Job Satisfaction](Compensation%20%26%20Job%20Satisfaction.png)
+
 > [!NOTE]
 > **AI Adoption & Sentiment Deep Dive:** While the dashboard focuses on core tech stacks, demographics, compensation, and workplace frustrations, the full statistical breakdown of AI tool adoption (`82.15%` current/planned usage), generational gaps (`78.46%` Junior vs. `62.40%` Lead/Principal), accuracy trust, and perceived job threat (`71.03%` seeing no threat) is documented in **Sections 17–21** of [`StackOverflow_2024_EDA.ipynb`](StackOverflow_2024_EDA.ipynb).
